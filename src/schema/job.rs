@@ -155,6 +155,17 @@ impl MigrationJob {
             ..Default::default()
         });
         env.push(EnvVar {
+            name: "DATATYPE_STANDARD".to_string(),
+            value: Some("CWMS".to_string()),
+            ..Default::default()
+        });
+        env.push(EnvVar {
+            name: "KEYGENERATOR".to_string(),
+            value: Some("decodes.sql.SequenceKeyGenerator".to_string()),
+            ..Default::default()
+        });
+        
+        env.push(EnvVar {
             name: "KEYGENERATOR".to_string(),
             value: Some("decodes.sql.SequenceKeyGenerator".to_string()),
             ..Default::default()
