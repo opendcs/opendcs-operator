@@ -3,7 +3,7 @@ mod common;
 #[cfg(test)]
 mod tests {
 
-    use opendcs_controllers::api::v1::tsdb::database::MigrationState;
+    use opendcs_controllers::api::v1::{lrgs::LrgsCluster, tsdb::database::MigrationState};
     use rstest::rstest;
     use tracing::info;
 
@@ -42,5 +42,16 @@ mod tests {
 
         info!("OpenDCS Database Removed.");
         db.close().await.expect("Unable to cleanup resources.");
+    }
+
+    #[rstest]
+    #[tokio::test]
+    async fn test_env_test() {
+        let lrgs_crds = LrgsCluster::crd();
+        let env = Environment::default()
+        .with_crds(lrgs_crds)?;
+
+        let server = env.create().await?;
+        
     }
 }
