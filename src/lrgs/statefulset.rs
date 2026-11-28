@@ -68,7 +68,7 @@ pub fn create_statefulset(
             annotations: Some(annotations.clone()),
             ..ObjectMeta::default()
         },
-        spec: Some(the_spec),
+        spec: the_spec,
         ..Default::default()
     }
 }

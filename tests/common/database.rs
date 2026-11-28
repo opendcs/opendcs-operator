@@ -129,7 +129,7 @@ pub mod tests {
                 labels: Some(BTreeMap::from([("app".into(), app_name.clone())])),
                 ..Default::default()
             },
-            spec: Some(DeploymentSpec {
+            spec: DeploymentSpec {
                 replicas: Some(1),
                 selector: LabelSelector {
                     match_labels: Some(BTreeMap::from([("app".into(), app_name.clone())])),
@@ -171,7 +171,7 @@ pub mod tests {
                     }),
                 },
                 ..Default::default()
-            }),
+            },
             status: None,
         };
 

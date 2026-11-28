@@ -3,6 +3,9 @@ mod common;
 #[cfg(test)]
 mod tests {
 
+    use anyhow::Result;
+    use envtest::Environment;
+    use kube::CustomResourceExt;
     use opendcs_controllers::api::v1::{lrgs::LrgsCluster, tsdb::database::MigrationState};
     use rstest::rstest;
     use tracing::info;
@@ -46,12 +49,12 @@ mod tests {
 
     #[rstest]
     #[tokio::test]
-    async fn test_env_test() {
+    async fn test_env_test() -> Result<()> {
         let lrgs_crds = LrgsCluster::crd();
         let env = Environment::default()
         .with_crds(lrgs_crds)?;
 
-        let server = env.create().await?;
-        
+        let _server = env.create().await?;
+        Ok(())
     }
 }
