@@ -4,7 +4,8 @@ pub mod opendcs_database;
 pub mod tests {
     use actix_web::web::Data;
     use anyhow::Result;
-    use ctor::{ctor, dtor};
+    use ctor::ctor;
+    use dtor::dtor;
 
     use k8s_openapi::apiextensions_apiserver::pkg::apis::apiextensions::v1::CustomResourceDefinition;
     use opendcs_controllers::{
@@ -160,7 +161,7 @@ pub mod tests {
         K8S_INST.get_or_init(|| async { K8s::new().await }).await
     }
 
-    #[ctor]
+    #[ctor(unsafe)]
     fn on_startup() {
         if CryptoProvider::get_default().is_none() {
             rustls::crypto::ring::default_provider()
@@ -184,7 +185,7 @@ pub mod tests {
         reg.with(env_filter).with(logger).init();
     }
 
-    #[dtor]
+    #[dtor(unsafe)]
     fn on_shutdown() {
         let keep = env::var("KEEP_KIND").is_ok_and(|s| s == "true");
         if !keep {
